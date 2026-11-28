@@ -49,6 +49,16 @@ aa:bb:cc:dd:ee:01 = 1.2.3.11
 aa:bb:cc:dd:ee:02 = 1.2.3.12
 aa:bb:cc:dd:ee:03 = 1.2.3.13
 
+[check:firewall_advanced]
+# Firewall > Firewall Advanced page (dosprotect.ha). AT&T firmware pushes can
+# reset Reflexive ACL, which silently breaks inbound IPv6 to the gateway-LAN
+# segment. This keeps it at the value below; the expected value lives here, not
+# in code, so changing policy is a one-line edit.
+# Set enabled = false to disable this check.
+enabled = true
+# off = inbound IPv6 passes through (Reflexive ACL does not deny it)
+reflexive_acl = off
+
 [backup]
 # Backup configuration
 enabled = true

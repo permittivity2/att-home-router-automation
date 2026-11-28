@@ -1,4 +1,4 @@
-.TH ATT-GATEWAY-CHECK 8 "March 2026" "att-gateway-check 0.1.2" "System Administration"
+.TH ATT-GATEWAY-CHECK 8 "March 2026" "att-gateway-check 0.1.3" "System Administration"
 .SH NAME
 att-gateway-check \- AT&T BGW320-500 Gateway Configuration Manager
 .SH SYNOPSIS
@@ -116,6 +116,16 @@ Primary pool (private/public)
 .B [check:ip_allocations]
 Fixed IP allocation monitoring. Set \fBenabled = false\fR to disable.
 Format: \fBmac_address = ip_address\fR
+.TP
+.B [check:firewall_advanced]
+Firewall Advanced monitoring (dosprotect.ha). Keeps the gateway's Reflexive ACL
+at the configured value, so an AT&T firmware reset that turns it back On \(em which
+silently blocks inbound IPv6 to the gateway-LAN segment \(em is detected and reverted.
+Set \fBenabled = false\fR to disable.
+.RS
+.IP \fBreflexive_acl\fR
+Expected Reflexive ACL state: \fBoff\fR (inbound IPv6 passes through) or \fBon\fR.
+.RE
 .TP
 .B [backup]
 Backup settings.
